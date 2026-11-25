@@ -27,6 +27,8 @@ class TeamMember(BaseModel):
     user_thumbnail: Optional[str] = None
     avatar: UserAvatarResponse
     team_role: str
+    user_level: int
+    user_xp: int
 
     model_config = ConfigDict(from_attributes=True)
 
