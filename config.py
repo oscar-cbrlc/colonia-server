@@ -15,8 +15,8 @@ class Settings(BaseSettings):
 
     team_member_limit: int = 25
 
-    base_territory_health: int = 1000
-    max_territory_health: int = 5000
+    base_territory_health: int = 2000
+    max_territory_health: int = 10000
 
     challenge_exp_reward: list[int] = [250, 500, 1000]
     exp_level_base: int = 2500
