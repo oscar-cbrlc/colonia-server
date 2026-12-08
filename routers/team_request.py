@@ -115,7 +115,7 @@ def accept_request(
         db_request = request_exists(db, user_id, current_user.user_team)
         verify_user_permission(current_user)
         
-        check_team_user_limit(current_user.user_team)
+        check_team_user_limit(db, current_user.user_team)
         create_user_notification(db, current_user.user_team, Notification_Type.join_team_request_accepted, user_id)
         create_system_message(db, user_id, current_user.user_team, current_user.user_id, Message_Type.team_accept)
 

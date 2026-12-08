@@ -121,12 +121,15 @@ def get_user_base_response(db: Session, db_user: models.Users):
 
 def build_team_member_response(db: Session, user: models.Users):
     """Obtiene datos de los miembros de un equipo."""
+    user_level, _ = get_user_level(user)
     return TeamMember(
         user_id = user.user_id,
         user_name = user.user_name,
         user_thumbnail = user.user_thumbnail,
         avatar = build_avatar_response(db, user),
-        team_role = TeamRole(user.team_role).name
+        team_role = TeamRole(user.team_role).name,
+        user_level = user_level,
+        user_xp = user.user_exp,
     )
 
 def build_team_data(db: Session, db_team: models.Team, details: bool = False):
